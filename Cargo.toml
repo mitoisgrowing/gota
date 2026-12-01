@@ -1,0 +1,72 @@
+[package]
+name = "gota"
+version = "0.7.13"
+edition = "2021"
+
+[features]
+# Personal "VIP" build: the song finder (audio fingerprint via the unofficial Shazam endpoint, screen OCR, free iTunes lookups). Not for the store build.
+vip = ["dep:windows", "dep:ureq", "dep:serde_json"]
+
+[dependencies.windows]
+version = "0.61"
+optional = true
+features = [
+  "Foundation",
+  "Foundation_Collections",
+  "Globalization",
+  "Graphics_Imaging",
+  "Media_Control",
+  "Win32_Media_Audio",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Variant",
+  "Media_Ocr",
+  "Storage_Streams",
+  "Win32_System_WinRT",
+]
+
+[dependencies.ureq]
+version = "2"
+optional = true
+
+[dependencies.serde_json]
+version = "1"
+optional = true
+
+[build-dependencies]
+embed-resource = "3"
+
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_Kernel",
+  "Win32_Storage_FileSystem",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Performance",
+  "Win32_System_ProcessStatus",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_System_WindowsProgramming",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Controls_Dialogs",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "none"
+# a separate .pdb (kept out of the zip) to read crash.log offsets
+debug = "line-tables-only"
+split-debuginfo = "packed"

@@ -1,0 +1,26 @@
+1 ICON "gota.ico"
+
+1 VERSIONINFO
+FILEVERSION 0,7,8,0
+PRODUCTVERSION 0,7,8,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Gota"
+      VALUE "FileDescription", "Gota - limpiador de RAM"
+      VALUE "FileVersion", "0.7.8"
+      VALUE "InternalName", "Gota"
+      VALUE "OriginalFilename", "Gota.exe"
+      VALUE "ProductName", "Gota"
+      VALUE "ProductVersion", "0.7.8"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

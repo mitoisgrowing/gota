@@ -1,0 +1,4 @@
+[target.x86_64-pc-windows-msvc]
+# Static C runtime: Gota starts on PCs without the VC++ redistributable.
+# DEPENDENTLOADFLAG 0x800: DLLs load only from System32, never from the exe folder.
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-arg=/DEPENDENTLOADFLAG:0x800", "-C", "link-arg=/PDBALTPATH:%_PDB%"]
